@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Steel Temple Gyms — Landing</title>
+    <meta
+      name="description"
+      content="Steel Temple Gyms — Join, Contact, Pay. Red • White • Black theme."
+    />
+    <style>
+      /* --- Base / Theme --- */
+      :root {
+        --red: #c71f1f;
+        --black: #0b0b0b;
+        --white: #ffffff;
+        --muted: #6b6b6b;
+        --card-shadow: 0 6px 20px rgba(11, 11, 11, 0.12);
+        --radius: 16px;
+        --gap: 18px;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--white);
+        color: var(--black);
+        -webkit-font-smoothing: antialiased;
+        font-size: 16px;
+        line-height: 1.4;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* Header */
+      header {
+        background: var(--black);
+        color: var(--white);
+        padding: 14px 0;
+        position: sticky;
+        top: 0;
+        z-index: 120;
+      }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        border-radius: 50%;
+        background: var(--red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 800;
+        font-size: 16px;
+      }
+      .brand-title {
+        line-height: 1;
+      }
+      .brand-title .name {
+        font-weight: 800;
+      }
+      .brand-title .tag {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.75);
+      }
+      nav {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      nav a {
+        color: rgba(255, 255, 255, 0.95);
+        text-decoration: none;
+        font-weight: 500;
+        padding: 6px 8px;
+        border-radius: 8px;
+      }
+      nav a:hover {
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .cta {
+        background: var(--red);
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      /* Mobile nav */
+      .hamburger {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        border: none;
+        background: transparent;
+        color: #fff;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .mobile-nav {
+        display: none;
+        position: fixed;
+        inset: 60px 16px 16px 16px;
+        background: #0b0b0b;
+        color: #fff;
+        border-radius: 12px;
+        padding: 14px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+        z-index: 130;
+      }
+      .mobile-nav a {
+        display: block;
+        padding: 10px 6px;
+        border-radius: 8px;
+        color: #fff;
+        text-decoration: none;
+      }
+      .mobile-nav a + a {
+        margin-top: 6px;
+      }
+      .mobile-nav .close-btn {
+        background: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        padding: 8px;
+        border-radius: 8px;
+        color: #fff;
+        display: inline-block;
+        margin-top: 12px;
+      }
+
+      /* Hero / Hook */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: center;
+        padding: 30px 0;
+      }
+      .hero h1 {
+        font-size: 2.1rem;
+        margin: 0 0 8px 0;
+        line-height: 1.15;
+      }
+      .hero p {
+        color: var(--muted);
+        line-height: 1.45;
+        margin: 0;
+      }
+      .buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 10px 16px;
+        border-radius: 12px;
+        border: 2px solid var(--black);
+        background: transparent;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .btn-primary {
+        background: var(--red);
+        color: #fff;
+        border: none;
+      }
+
+      /* Carousel */
+      .carousel {
+        position: relative;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        height: 420px;
+        touch-action: pan-y;
+      }
+      .carousel img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: translateX(12px) scale(1.02);
+        transition: all 0.55s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+      .carousel img.active {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+      .indicators {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 12px;
+        display: flex;
+        gap: 8px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.6);
+        border: 2px solid rgba(0, 0, 0, 0.18);
+        cursor: pointer;
+      }
+      .dot.active {
+        background: var(--red);
+      }
+
+      /* Features */
+      .features {
+        display: flex;
+        gap: 12px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+      .feature {
+        background: #fff;
+        border-radius: 12px;
+        padding: 12px;
+        flex: 1 1 150px;
+        box-shadow: 0 4px 14px rgba(11, 11, 11, 0.06);
+        min-width: 120px;
+      }
+      .feature h4 {
+        margin: 0 0 6px 0;
+        font-size: 1rem;
+      }
+      .feature p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      /* Contact + Map */
+      .contact {
+        background: #f7f7f7;
+        padding: 16px;
+        border-radius: 12px;
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      form .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        font-size: 1rem;
+      }
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      .mapframe {
+        height: 240px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #ddd;
+      }
+
+      /* Payment */
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .plan {
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #eee;
+        background: #fff;
+        box-shadow: var(--card-shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .plan .price {
+        font-weight: 800;
+        font-size: 20px;
+      }
+      .buy {
+        background: var(--black);
+        color: #fff;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 28px 0;
+      }
+
+      /* Small helpers & touch sizes */
+      .muted {
+        color: var(--muted);
+      }
+      button,
+      input,
+      textarea {
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0.05);
+      }
+      .status {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* -----------------------------------------
+         RESPONSIVE RULES
+         ----------------------------------------- */
+      @media (max-width: 1024px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .carousel {
+          height: 360px;
+        }
+        nav {
+          gap: 10px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 14px;
+        }
+        .hero h1 {
+          font-size: 1.6rem;
+        }
+        .carousel {
+          height: 300px;
+        }
+        .contact {
+          grid-template-columns: 1fr;
+        }
+        .plans {
+          grid-template-columns: 1fr 1fr;
+        }
+        nav {
+          display: none;
+        } /* hide desktop nav on small screens */
+        .hamburger {
+          display: flex;
+        } /* show hamburger */
+      }
+
+      @media (max-width: 520px) {
+        .carousel {
+          height: 220px;
+          border-radius: 12px;
+        }
+        .hero h1 {
+          font-size: 1.35rem;
+        }
+        .buttons {
+          flex-direction: column;
+        }
+        .btn,
+        .btn-primary {
+          width: 100%;
+          padding: 12px;
+          font-size: 1rem;
+        }
+        .plans {
+          grid-template-columns: 1fr;
+        }
+        .feature {
+          padding: 10px;
+        }
+        .mapframe {
+          height: 200px;
+        }
+        .brand-title .tag {
+          display: none;
+        }
+        .mobile-nav {
+          inset: 68px 10px 10px 10px;
+        }
+      }
+
+      /* accessibility focus outlines */
+      a:focus,
+      button:focus,
+      input:focus,
+      textarea:focus {
+        outline: 3px solid rgba(199, 31, 31, 0.18);
+        outline-offset: 2px;
+        border-color: rgba(199, 31, 31, 0.3);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">STG</div>
+          <div class="brand-title">
+            <div class="name" style="color: #fff">Steel Temple Gyms</div>
+            <div class="tag">Strength • Conditioning • Community</div>
+          </div>
+        </div>
+
+        <!-- Desktop nav -->
+        <nav aria-label="Primary navigation">
+          <a href="#hook">Join</a>
+          <a href="#contact">Contact</a>
+          <a href="#payment">Membership</a>
+          <button class="cta" onclick="location.href='tel:+919876543210'">
+            Call Now
+          </button>
+        </nav>
+
+        <!-- Hamburger for mobile -->
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <!-- simple icon -->
+          <svg
+            width="20"
+            height="14"
+            viewBox="0 0 20 14"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect width="20" height="2" rx="1" fill="#FFF" />
+            <rect y="6" width="20" height="2" rx="1" fill="#FFF" />
+            <rect y="12" width="20" height="2" rx="1" fill="#FFF" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile nav panel (hidden by default) -->
+      <div id="mobileNav" class="mobile-nav" aria-hidden="true">
+        <a href="#hook" class="mobile-link">Join</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+        <a href="#payment" class="mobile-link">Membership</a>
+        <a href="tel:+919876543210" class="mobile-link">Call Now</a>
+        <button class="close-btn" id="closeMobile">Close</button>
+      </div>
+    </header>
+
+    <main class="container" id="top">
+      <!-- Hook Section -->
+      <section id="hook" class="hero" aria-labelledby="hero-heading">
+        <div>
+          <h1 id="hero-heading">
+            Join Steel Temple Gyms — Transform Your Body
+          </h1>
+          <p>
+            High-end equipment, certified trainers, flexible timings —
+            everything to make your fitness journey unstoppable. Sign up now and
+            get a free PT trial.
+          </p>
+
+          <div class="buttons" style="margin-top: 14px">
+            <button class="btn btn-primary" id="btnRequestCallback">
+              Request Callback
+            </button>
+            <button class="btn" id="btnBuyNow">Buy Membership</button>
+          </div>
+
+          <div class="features" aria-hidden="false">
+            <div class="feature">
+              <h4>Certified Coaches</h4>
+              <p>Expert guidance</p>
+            </div>
+            <div class="feature">
+              <h4>HIIT & Strength</h4>
+              <p>Daily classes & programming</p>
+            </div>
+            <div class="feature">
+              <h4>Nutrition Plans</h4>
+              <p>Personalised meal plans</p>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px" class="muted">
+            Open: Mon—Sun • 5:00 AM — 11:00 PM
+          </div>
+        </div>
+
+        <div>
+          <div class="carousel" id="carousel" aria-roledescription="carousel">
+            <!--  src values  image paths -->
+            <img src="/images/gym1.png" class="active" alt="Gym Exterior 1" />
+            <img src="/images/gym2.png" alt="Gym interior 2" />
+            <img src="/images/gym3.png" alt="Gym interior 3" />
+            <div
+              class="indicators"
+              id="dots"
+              role="tablist"
+              aria-label="Image indicators"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="contact" aria-label="Contact and Map">
+        <form id="leadForm" aria-label="Request callback form">
+          <h3>Contact & Visit</h3>
+          <div class="row" style="margin-top: 8px">
+            <input
+              required
+              name="name"
+              placeholder="Full name"
+              aria-label="Full name"
+            />
+            <input
+              required
+              name="phone"
+              placeholder="Phone"
+              aria-label="Phone"
+            />
+          </div>
+          <div class="row" style="margin-top: 10px">
+            <input
+              required
+              name="email"
+              type="email"
+              placeholder="Email"
+              aria-label="Email"
+            />
+            <input
+              name="preferredTime"
+              placeholder="Preferred time for call"
+              aria-label="Preferred time"
+            />
+          </div>
+          <textarea
+            name="message"
+            placeholder="Message (optional)"
+            aria-label="Message"
+          ></textarea>
+
+          <div
+            style="
+              display: flex;
+              gap: 10px;
+              align-items: center;
+              margin-top: 10px;
+            "
+          >
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="min-width: 160px"
+            >
+              Request Callback
+            </button>
+            <div class="status" id="leadStatus" aria-live="polite"></div>
+          </div>
+        </form>
+
+        <div>
+          <h4>Find Us</h4>
+          <div class="mapframe" role="region" aria-label="Address map">
+            <!-- Replace the src with your Google Maps embed URL (use place_id for accuracy) -->
+            <!-- const lat = (Math.random() * 180 - 90).toFixed(4); // -90 to 90
+            const lng = (Math.random() * 360 - 180).toFixed(4); // -180 to 180 -->
+            <!-- const mapFrame = ` -->
+            <iframe
+              width="100%"
+              height="100%"
+              style="border: 0"
+              loading="lazy"
+              allowfullscreen
+              src="https://www.google.com/maps?q=${lat},${lng}&hl=en&z=10&output=embed"
+            >
+            </iframe
+            >`;
+          </div>
+          <div style="margin-top: 8px" class="muted">
+            <div><strong>Address:</strong> 123 Fitness St, Downtown City</div>
+            <div><strong>Phone:</strong> +91 98765 43210</div>
+            <div style="margin-top: 6px">
+              <a
+                href="tel:+919876543210"
+                style="color: var(--red); text-decoration: none"
+                >Call Reception</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment Section -->
+      <section id="payment" style="margin-top: 18px">
+        <h3>Buy Membership</h3>
+        <p class="muted">
+          Choose a plan and complete payment. On successful payment we'll create
+          your account and send ID & password by SMS / Email automatically.
+        </p>
+
+        <div class="plans" aria-hidden="false">
+          <div class="plan">
+            <div style="text-transform: uppercase; font-size: 12px">
+              Monthly
+            </div>
+            <div class="price">₹999</div>
+            <div class="muted">Flexible month-to-month</div>
+            <button class="buy" data-plan="monthly">Buy</button>
+          </div>
+          <div class="plan">
+            <div style="text-transform: uppercase; font-size: 12px">
+              Quarterly
+            </div>
+            <div class="price">₹2699</div>
+            <div class="muted">Save vs monthly</div>
+            <button class="buy" data-plan="quarterly">Buy</button>
+          </div>
+          <div class="plan">
+            <div style="text-transform: uppercase; font-size: 12px">Yearly</div>
+            <div class="price">₹9999</div>
+            <div class="muted">Best value</div>
+            <button class="buy" data-plan="yearly">Buy</button>
+          </div>
+        </div>
+
+        <div
+          style="margin-top: 10px; color: var(--muted)"
+          id="payStatus"
+          aria-live="polite"
+        ></div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Steel Temple Gyms — Built with 🏋️‍♂️🏋️‍♀️💪 in Red •
+        White • Black
+      </footer>
+    </main>
+
+    <script>
+      // --- Mobile nav toggle ---
+      (function () {
+        const burger = document.getElementById("hamburger");
+        const mobile = document.getElementById("mobileNav");
+        const closeBtn = document.getElementById("closeMobile");
+        function openMobile() {
+          mobile.style.display = "block";
+          burger.setAttribute("aria-expanded", "true");
+          mobile.setAttribute("aria-hidden", "false");
+          // prevent body scroll on open (simple)
+          document.body.style.overflow = "hidden";
+        }
+        function closeMobile() {
+          mobile.style.display = "none";
+          burger.setAttribute("aria-expanded", "false");
+          mobile.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+        }
+        burger && burger.addEventListener("click", openMobile);
+        closeBtn && closeBtn.addEventListener("click", closeMobile);
+        // close when clicking a mobile link
+        Array.from(document.querySelectorAll(".mobile-link")).forEach((a) =>
+          a.addEventListener("click", closeMobile)
+        );
+      })();
+
+      // --- Simple Carousel with touch support ---
+      (function () {
+        const carousel = document.getElementById("carousel");
+        if (!carousel) return;
+        const imgs = Array.from(carousel.querySelectorAll("img"));
+        const dots = document.getElementById("dots");
+        let idx = 0;
+        let startX = null;
+        let isTouching = false;
+        function buildDots() {
+          imgs.forEach((_, i) => {
+            const d = document.createElement("button");
+            d.className = "dot" + (i === 0 ? " active" : "");
+            d.type = "button";
+            d.setAttribute("aria-label", "Go to slide " + (i + 1));
+            d.dataset.i = i;
+            d.addEventListener("click", () => goTo(i));
+            dots.appendChild(d);
+          });
+        }
+        function show(i) {
+          imgs.forEach((img, k) => img.classList.toggle("active", k === i));
+          Array.from(dots.children).forEach((dot, k) =>
+            dot.classList.toggle("active", k === i)
+          );
+        }
+        function goTo(i) {
+          idx = i;
+          show(idx);
+        }
+        function next() {
+          idx = (idx + 1) % imgs.length;
+          show(idx);
+        }
+        buildDots();
+        show(0);
+        let t = setInterval(next, 4000);
+
+        // pause on hover/focus
+        carousel.addEventListener("mouseenter", () => clearInterval(t));
+        carousel.addEventListener(
+          "mouseleave",
+          () => (t = setInterval(next, 4000))
+        );
+        carousel.addEventListener("focusin", () => clearInterval(t));
+        carousel.addEventListener(
+          "focusout",
+          () => (t = setInterval(next, 4000))
+        );
+
+        // touch handlers for swipe
+        carousel.addEventListener(
+          "touchstart",
+          (e) => {
+            clearInterval(t);
+            isTouching = true;
+            startX = e.touches[0].clientX;
+          },
+          { passive: true }
+        );
+        carousel.addEventListener(
+          "touchmove",
+          (e) => {
+            if (!isTouching) return;
+            const dx = e.touches[0].clientX - startX;
+            // no dragging animation, but could be added
+          },
+          { passive: true }
+        );
+        carousel.addEventListener("touchend", (e) => {
+          if (!isTouching) return;
+          const endX = e.changedTouches[0].clientX;
+          const dx = endX - startX;
+          if (Math.abs(dx) > 40) {
+            if (dx < 0) next();
+            else goTo((idx - 1 + imgs.length) % imgs.length);
+          }
+          isTouching = false;
+          startX = null;
+          t = setInterval(next, 4000);
+        });
+      })();
+
+      // Set current year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // --- Lead form submission ---
+      document
+        .getElementById("leadForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const statusEl = document.getElementById("leadStatus");
+          statusEl.textContent = "Sending...";
+          const data = Object.fromEntries(new FormData(e.target).entries());
+          try {
+            const res = await fetch("/api/leads", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+            if (res.ok) {
+              statusEl.textContent = "Request sent — we will call you!";
+              e.target.reset();
+            } else {
+              const text = await res.text();
+              statusEl.textContent = "Error: " + (text || res.status);
+            }
+          } catch (err) {
+            console.error(err);
+            statusEl.textContent = "Network error — try again.";
+          }
+        });
+
+      // --- Payment (create checkout session then redirect) ---
+      document.querySelectorAll(".buy").forEach((btn) =>
+        btn.addEventListener("click", async (e) => {
+          const plan = e.currentTarget.dataset.plan;
+          const payStatus = document.getElementById("payStatus");
+          payStatus.textContent = "Redirecting to payment...";
+          try {
+            const res = await fetch("/api/create-checkout-session", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ plan }),
+            });
+            const data = await res.json();
+            if (data.url) {
+              window.location.href = data.url;
+            } else {
+              payStatus.textContent = "Payment initiation failed.";
+            }
+          } catch (err) {
+            console.error(err);
+            payStatus.textContent = "Network error, try again.";
+          }
+        })
+      );
+
+      // --- Buttons to scroll to sections (smooth) ---
+      document
+        .getElementById("btnRequestCallback")
+        .addEventListener("click", () => {
+          document
+            .querySelector("#contact")
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+          // open mobile nav closed (if any)
+          document.getElementById("mobileNav") &&
+            (document.getElementById("mobileNav").style.display = "none");
+        });
+      document.getElementById("btnBuyNow").addEventListener("click", () => {
+        document
+          .querySelector("#payment")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("mobileNav") &&
+          (document.getElementById("mobileNav").style.display = "none");
+      });
+    </script>
+  </body>
+</html>
